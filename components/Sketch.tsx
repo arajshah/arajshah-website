@@ -1,3 +1,5 @@
+// This component draws the decorative network and dynamics sketches
+// used on the site.
 export function Sketch({ kind = 'network' }: { kind?: string }) {
   const pts = Array.from({length:22},(_,i)=>({x:55+(i*47%170),y:32+(i*73%130)}));
   return <svg viewBox="0 0 280 195" fill="none" className="sketch" aria-hidden="true">
