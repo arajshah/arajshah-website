@@ -1,3 +1,5 @@
+// This is the Next.js configuration
+// for the site.
 import type { NextConfig } from 'next';
 const config: NextConfig = {
   poweredByHeader: false,
