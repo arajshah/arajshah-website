@@ -1,4 +1,6 @@
 'use client';
+// The diagram walks through the three stages of a world model:
+// represent, predict, plan and act.
 import { useState } from 'react';
 const stages = [
  {title:'Represent',symbol:'zₜ = e(oₜ)',description:'What structure in an observation is useful for understanding the world?'},
