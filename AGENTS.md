@@ -1,3 +1,5 @@
+<!-- Agent guidance for this site lives in this file. -->
+<!-- The block below is managed by Next.js and is re-added by next dev. -->
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
