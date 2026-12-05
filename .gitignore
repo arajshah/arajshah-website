@@ -1,3 +1,5 @@
+# Build output, dependencies, local environment files, and OS metadata
+# that should never be committed to the site repository.
 node_modules/
 .next/
 .vercel/
