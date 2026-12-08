@@ -1,4 +1,5 @@
 // Root layout for the site: sets the page metadata and renders each page inside html and body.
+// Renders the child page content inside an English-language HTML document.
 import type { Metadata } from 'next';
 import {profile} from '@/content/site';
 import {siteUrl,isPublicSite} from '@/content/url';
