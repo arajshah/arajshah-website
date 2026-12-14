@@ -1,0 +1,60 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: 'true'
+      SITE_URL: https://arajshah.github.io
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build -- --webpack
+      - name: Check exported files
+        run: |
+          test -s out/index.html
+          test -s out/robots.txt
+          test -s out/sitemap.xml
+          test -s out/images/araj-shah.jpg
+          test -s out/Araj_Shah_CV.pdf
+          test -s out/papers/mammography.webp
+          test -s out/papers/emotion.webp
+          test -s out/papers/speaker.webp
+          grep -Fq 'https://arajshah.github.io' out/sitemap.xml
+          grep -Fq 'https://arajshah.github.io' out/robots.txt
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  deploy:
+    if: github.repository == 'arajshah/arajshah.github.io'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
