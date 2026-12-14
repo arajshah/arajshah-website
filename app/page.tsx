@@ -1,24 +1,149 @@
-// Home page: hero, research, publications, projects, background, and contact sections.
-// Renders the academic portfolio with publication cards, research diagrams, and structured metadata.
 import Image from 'next/image';
-import {Header} from '@/components/Header';
-import {Sketch} from '@/components/Sketch';
-import {ModelDiagram} from '@/components/ModelDiagram';
-import {PublicationCard} from '@/components/PublicationCard';
-import {profile,publications,projects,research,experience,honors} from '@/content/site';
-import {siteUrl} from '@/content/url';
-function SectionTitle({number,title,note}:{number:string;title:string;note?:string}){return <div className="section-heading"><div><span className="section-number">{number}</span><h2>{title}</h2></div>{note&&<span className="section-note">{note}</span>}</div>}
-export default function Home(){
- const schema={'@context':'https://schema.org','@graph':[{'@type':'Person','@id':`${siteUrl}/#araj`,name:profile.name,url:siteUrl,email:profile.email,description:profile.description,affiliation:{'@type':'CollegeOrUniversity',name:'Brown University',url:'https://www.brown.edu/'},alumniOf:{'@type':'CollegeOrUniversity',name:'Howard University'},sameAs:profile.links.map(l=>l.href),knowsAbout:['World models','Representation learning','Reinforcement learning','Scientific computing','Planning and control']},...publications.map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(name=>({'@type':'Person',name})),url:p.links[0].href,...(p.venue!=='Manuscript / preprint'?{datePublished:p.year,isPartOf:{'@type':'PublicationVolume',name:p.venue}}:{creativeWorkStatus:'Preprint'})}))]};
- return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main" className="page-shell">
-  <section id="about" className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow hero-kicker">Computer Science · Brown University</p><h1 id="hero-title">Araj Shah<span className="title-period">.</span></h1><p className="hero-degree">Sc.M. student in Computer Science</p><p className="hero-statement">Learning representations.<br/>Understanding dynamics.<br/><em>Thinking with world models.</em></p><p className="hero-description">I’m interested in learned and predictive representations, world models, and how learned dynamics can support planning and control.</p><div className="hero-links"><a href="/Araj_Shah_CV.pdf">Curriculum vitae <span className="file-label">PDF</span></a><span aria-hidden="true">/</span><a href={profile.links[0].href}>Scholar</a><span aria-hidden="true">/</span><a href={profile.links[1].href}>GitHub</a><span aria-hidden="true">/</span><a href={`mailto:${profile.email}`}>Email</a></div></div>
-  <div className="hero-visual"><div className="portrait-frame"><Image src="/images/araj-shah.jpg" alt="Araj Shah outdoors on a university campus" width={400} height={400} priority sizes="(max-width: 600px) 180px, 280px"/><span className="portrait-corner corner-one"/><span className="portrait-corner corner-two"/></div><div className="hero-sketch"><Sketch kind="dynamics"/></div><span className="visual-note">representations → dynamics</span><p className="portrait-caption">At Brown, via Howard.</p></div>
-  <div className="hero-foot"><span>Machine learning · Dynamics · Intelligent agents</span><a href="#publications">Selected work <span aria-hidden="true">↓</span></a></div></section>
-  <section id="research" className="section research-section"><SectionTitle number="01" title="Research direction" note="From structure to behavior"/><div className="research-intro"><p className="large-prose">How can learned models help us<br className="desktop-break"/> <em>understand and act in the world?</em></p><div><p>My interests connect representation learning, predictive models, and reinforcement learning with planning and control. I’m particularly drawn to world models and grounded intelligence.</p><p>My background spans computational modeling, neural systems, and reproducible machine learning. Alongside these questions, I care about the systems that make experiments reliable and training and inference efficient.</p></div></div><ModelDiagram/><details className="research-details"><summary>Research experience <span className="details-hint">Three ongoing projects</span><span className="details-icon" aria-hidden="true">+</span></summary><div className="research-roles">{research.map(r=><article key={r.title}><span className="small-meta">{r.date}</span><h3>{r.title}</h3><p className="role-meta">{r.detail}</p><p>{r.description}</p></article>)}</div></details></section>
-  <section id="publications" className="section"><SectionTitle number="02" title="Papers & preprints"/><div className="section-intro"><p>Work in medical imaging, language, and learned representations.</p><a className="text-link" href={profile.links[0].href}>Google Scholar</a></div><div>{publications.map((paper,index)=><PublicationCard key={paper.id} paper={paper} index={index}/>)}</div></section>
-  <section id="projects" className="section"><SectionTitle number="03" title="Selected explorations" note="Models, experiments, systems"/><div className="project-grid">{projects.map((p,i)=><article className="project" key={p.title}><div className="project-visual"><Sketch kind={p.kind}/><span className="project-number">0{i+1}</span></div><p className="eyebrow">{p.category}</p><h3>{p.title}</h3><p>{p.description}</p><p className="small-meta">{p.meta}</p>{p.href&&<a className="text-link" href={p.href}>Explore code<span className="sr-only"> for {p.title}</span></a>}</article>)}</div></section>
-  <section id="experience" className="section"><SectionTitle number="04" title="Background"/><div className="background-grid"><div className="education"><h3 className="subheading">Education</h3><article className="education-item current"><span className="small-meta">Aug 2026–May 2028 · expected</span><h4>Brown University</h4><p>Sc.M. in Computer Science</p><a className="text-link" href={profile.links[3].href}>Brown CS profile</a></article><article className="education-item"><span className="small-meta">Aug 2022–May 2026</span><h4>Howard University</h4><p>B.Sc. in Computer Science<br/>B.A. in Mathematics</p><p className="small-meta">GPA 4.0 / 4.0</p></article><div className="honors"><h3 className="subheading">Selected honors</h3>{honors.map(([year,title])=><div className="honor" key={title}><span>{year}</span><p>{title}</p></div>)}</div></div><div className="experience"><h3 className="subheading">Engineering experience</h3>{experience.map(e=><article className="experience-item" key={e.role}><div className="experience-top"><h4>{e.organization}</h4><span className="small-meta">{e.date}</span></div><p className="role-meta">{e.role}</p><p>{e.description}</p></article>)}<a className="text-link" href="/Araj_Shah_CV.pdf">Full background in my CV <span className="file-label">PDF</span></a></div></div></section>
-  <section id="contact" className="contact-section"><div><p className="eyebrow">Questions, ideas, collaborations</p><h2>Keep in touch<span className="title-period">.</span></h2><p>I’m happy to discuss research and connect with people<br className="desktop-break"/> thinking about learning, dynamics, and intelligent agents.</p><a className="email-link" href={`mailto:${profile.email}`}>{profile.email}</a></div><div className="contact-links">{profile.links.map(l=><a key={l.label} href={l.href}>{l.label}</a>)}<a href="/Araj_Shah_CV.pdf">Curriculum vitae</a></div></section>
-  <footer><span>Araj Shah · Brown University</span><span>Last updated October 2026</span><a href="#">Back to top ↑</a></footer>
- </main><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/></>;
+import { Header } from '@/components/Header';
+import { PublicationCard } from '@/components/PublicationCard';
+import { profile, publications, projects, research, experience, honors } from '@/content/site';
+import { siteUrl } from '@/content/url';
+
+export default function Home() {
+  const schema={'@context':'https://schema.org','@graph':[{'@type':'Person','@id':`${siteUrl}/#araj`,name:profile.name,url:siteUrl,email:profile.email,description:profile.description,affiliation:{'@type':'CollegeOrUniversity',name:'Brown University',url:'https://www.brown.edu/'},alumniOf:{'@type':'CollegeOrUniversity',name:'Howard University'},sameAs:profile.links.map(l=>l.href),knowsAbout:['World models','Representation learning','Reinforcement learning','Scientific computing','Planning and control']},...publications.map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(name=>({'@type':'Person',name})),url:p.links[0].href,...(p.venue!=='Manuscript / preprint'?{datePublished:p.year,isPartOf:{'@type':'PublicationVolume',name:p.venue}}:{creativeWorkStatus:'Preprint'})}))]};
+
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Header />
+      <div className="academic-layout">
+        <aside className="profile" aria-label="Araj Shah’s profile">
+          <div className="profile-identity">
+            <Image
+              className="profile-photo"
+              src="/images/araj-shah.jpg"
+              alt={profile.name}
+              width={175}
+              height={175}
+              sizes="(max-width: 924px) 75px, 175px"
+              priority
+            />
+            <div>
+              <h1>{profile.name}</h1>
+              <p>Sc.M. student at Brown University</p>
+            </div>
+          </div>
+          <ul className="profile-links" id="contact">
+            <li><span className="profile-icon" aria-hidden="true">●</span> Providence, RI, USA</li>
+            <li>
+              <a href={`mailto:${profile.email}`}>
+                <span className="profile-icon" aria-hidden="true">✉</span> Email
+              </a>
+            </li>
+            {profile.links.map(link => (
+              <li key={link.href}>
+                <a href={link.href}>
+                  <span className="profile-icon" aria-hidden="true">{profileIcons[link.label]}</span> {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <main id="main" className="academic-content" tabIndex={-1}>
+          <section id="about" aria-label="About me">
+            <p>
+              Hi, I’m {profile.name}, a Computer Science Sc.M. student at{' '}
+              <a href="https://www.brown.edu/">Brown University</a>. Before Brown, I earned
+              a B.Sc. in Computer Science and a B.A. in Mathematics at Howard University.
+            </p>
+            <p>
+              My research interests connect <strong>representation learning</strong>,{' '}
+              <strong>world models</strong>, and <strong>reinforcement learning</strong>.
+              I’m interested in how learned dynamics can support planning and control.
+            </p>
+            <p>
+              My background spans computational modeling, neural systems, and reproducible
+              machine learning. I’ve also worked on neural network inference at Qualcomm
+              and held software engineering internships at Google.
+            </p>
+            <p>You can reach me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+          </section>
+
+          <section id="news">
+            <h2><span aria-hidden="true">🔥</span> News</h2>
+            <ul>
+              <li><strong>2026</strong> · Started the Computer Science Sc.M. program at Brown University.</li>
+              <li><strong>2026</strong> · Received a Tau Beta Pi Fellowship.</li>
+              <li><strong>2026</strong> · Our mammography paper received the Reviewers’ Choice Best Paper award at IEMTRONICS.</li>
+              <li><strong>2026</strong> · Published work on longitudinal valence–arousal prediction at SemEval.</li>
+              <li><strong>2025</strong> · Won the Machine Learning track at Bison Bytes.</li>
+            </ul>
+          </section>
+
+          <section id="publications">
+            <h2><span aria-hidden="true">📝</span> Selected Publications</h2>
+            {publications.map(paper => <PublicationCard key={paper.id} paper={paper} />)}
+          </section>
+
+          <section id="honors">
+            <h2><span aria-hidden="true">🎖</span> Honors and Awards</h2>
+            <ul>
+              {honors.map(([year, title]) => <li key={title}><strong>{year}</strong> · {title}</li>)}
+            </ul>
+          </section>
+
+          <section id="education">
+            <h2><span aria-hidden="true">📖</span> Education</h2>
+            <article className="academic-entry">
+              <h3>Brown University</h3>
+              <p>Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
+              <p><a href={profile.links[3].href}>Brown CS profile</a></p>
+            </article>
+            <article className="academic-entry">
+              <h3>Howard University</h3>
+              <p>B.Sc. in Computer Science and B.A. in Mathematics · Aug 2022–May 2026</p>
+              <p>GPA 4.0 / 4.0</p>
+            </article>
+          </section>
+
+          <section id="experience">
+            <h2><span aria-hidden="true">💻</span> Internships</h2>
+            {experience.map(entry => (
+              <article className="academic-entry" key={entry.role}>
+                <h3>{entry.organization}</h3>
+                <p>{entry.role} · {entry.date}</p>
+                <p>{entry.description}</p>
+              </article>
+            ))}
+          </section>
+
+          <section id="research">
+            <h2><span aria-hidden="true">🔬</span> Research Experience</h2>
+            {research.map(entry => (
+              <article className="academic-entry" key={entry.title}>
+                <h3>{entry.title}</h3>
+                <p>{entry.detail} · {entry.date}</p>
+                <p>{entry.description}</p>
+              </article>
+            ))}
+          </section>
+
+          <section id="projects">
+            <h2><span aria-hidden="true">🛠</span> Selected Projects</h2>
+            {projects.map(project => (
+              <article className="academic-entry" key={project.title}>
+                <h3>{project.title}</h3>
+                <p>{project.category} · {project.meta}</p>
+                <p>{project.description}</p>
+                {project.href && <p><a href={project.href} aria-label={`Code for ${project.title}`}>Code</a></p>}
+              </article>
+            ))}
+          </section>
+        </main>
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+    </>
+  );
 }
+
+const profileIcons: Record<string, string> = {
+  'Google Scholar': '◆',
+  GitHub: '◉',
+  LinkedIn: 'in',
+  'Brown CS': '↗',
+};

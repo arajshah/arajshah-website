@@ -1,7 +1,36 @@
-// Card for one publication: cover image, venue, title, and links.
 import Image from 'next/image';
-import type {Publication} from '@/content/site';
-export function PublicationCard({paper,index}:{paper:Publication;index:number}){return <article className="publication" id={paper.id}>
- <a className="paper-image" href={paper.links[0].href} aria-label={`Read ${paper.title}`}><Image src={paper.image} alt={paper.imageAlt} fill sizes="(max-width: 600px) 90vw, 270px"/><span className="paper-index">0{index+1}</span></a>
- <div className="paper-content"><div className="paper-meta"><span>{paper.venue} · {paper.year}</span>{paper.award&&<span className="award">{paper.award}</span>}</div><h3><a href={paper.links[0].href}>{paper.title}</a></h3><p className="authors">{paper.authors.map((author,i)=><span key={author}>{i>0?', ':''}{author==='Araj Shah'?<strong>{author}</strong>:author}</span>)}</p><p className="paper-summary">{paper.summary}</p><div className="resource-links">{paper.links.map(link=><a key={link.label} href={link.href}>{link.label}<span className="sr-only"> — {paper.title}</span></a>)}</div></div>
- </article>}
+import { profile, type Publication } from '@/content/site';
+
+export function PublicationCard({ paper }: { paper: Publication }) {
+  return (
+    <article className="publication" id={paper.id}>
+      <a className="paper-image" href={paper.links[0].href} aria-label={`Read ${paper.title}`}>
+        <Image src={paper.image} alt={paper.imageAlt} fill sizes="(max-width: 767px) 90vw, 400px" />
+      </a>
+      <div className="paper-content">
+        <h3>{paper.title}</h3>
+        <p>
+          {paper.authors.map((author, index) => (
+            <span key={author}>
+              {index > 0 && ', '}
+              {author === profile.name ? <strong>{author}</strong> : author}
+            </span>
+          ))}
+        </p>
+        <p>
+          {paper.links.map((link, index) => (
+            <span key={link.href}>
+              {index > 0 && ' | '}
+              <a href={link.href} aria-label={`${link.label} for ${paper.title}`}>{link.label}</a>
+            </span>
+          ))}
+        </p>
+        <p className="paper-venue">
+          {paper.venue} · {paper.year}
+          {paper.award && <> · <strong>{paper.award}</strong></>}
+        </p>
+        <p>{paper.summary}</p>
+      </div>
+    </article>
+  );
+}
