@@ -5,7 +5,7 @@ import { profile, publications, projects, research, experience, honors } from '@
 import { siteUrl } from '@/content/url';
 
 export default function Home() {
-  const schema={'@context':'https://schema.org','@graph':[{'@type':'Person','@id':`${siteUrl}/#araj`,name:profile.name,url:siteUrl,email:profile.email,description:profile.description,affiliation:{'@type':'CollegeOrUniversity',name:'Brown University',url:'https://www.brown.edu/'},alumniOf:{'@type':'CollegeOrUniversity',name:'Howard University'},sameAs:profile.links.map(l=>l.href),knowsAbout:['World models','Representation learning','Reinforcement learning','Scientific computing','Planning and control']},...publications.map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(name=>({'@type':'Person',name})),url:p.links[0].href,...(p.venue!=='Manuscript / preprint'?{datePublished:p.year,isPartOf:{'@type':'PublicationVolume',name:p.venue}}:{creativeWorkStatus:'Preprint'})}))]};
+  const schema={'@context':'https://schema.org','@graph':[{'@type':'Person','@id':`${siteUrl}/#araj`,name:profile.name,url:siteUrl,email:profile.email,description:profile.description,affiliation:{'@type':'CollegeOrUniversity',name:'Brown University',url:'https://www.brown.edu/'},alumniOf:{'@type':'CollegeOrUniversity',name:'Howard University'},sameAs:profile.links.map(l=>l.href),knowsAbout:profile.researchInterests},...publications.map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(name=>({'@type':'Person',name})),url:p.links[0].href,...(p.venue!=='Manuscript / preprint'?{datePublished:p.year,isPartOf:{'@type':'PublicationVolume',name:p.venue}}:{creativeWorkStatus:'Preprint'})}))]};
 
   return (
     <>
@@ -52,9 +52,14 @@ export default function Home() {
               a B.Sc. in Computer Science and a B.A. in Mathematics at Howard University.
             </p>
             <p>
-              My research interests connect <strong>representation learning</strong>,{' '}
-              <strong>world models</strong>, and <strong>reinforcement learning</strong>.
-              I’m interested in how learned dynamics can support planning and control.
+              My research lies at the intersection of <strong>reinforcement learning</strong>,{' '}
+              <strong>representation learning</strong>, and <strong>planning under uncertainty</strong>,
+              with applications to robot learning. I’m interested in how intelligent agents represent
+              knowledge, adapt learned capabilities, and compose skills to solve unfamiliar problems.
+            </p>
+            <p>
+              My current work focuses on state abstraction and memory under partial observability,
+              and inference-time adaptation of learned policies.
             </p>
             <p>
               My background spans computational modeling, neural systems, and reproducible

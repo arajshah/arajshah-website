@@ -5,7 +5,8 @@
 export const profile = {
   name: 'Araj Shah',
   email: 'araj_shah@brown.edu',
-  description: 'Araj Shah is a Computer Science Sc.M. student at Brown University interested in learned representations, world models, reinforcement learning, and planning and control.',
+  description: 'Araj Shah is a Computer Science Sc.M. student at Brown University studying reinforcement learning, representation learning, and planning under uncertainty, with applications to robot learning.',
+  researchInterests: ['Reinforcement learning', 'Representation learning', 'Planning under uncertainty', 'Robot learning', 'State abstraction', 'Memory under partial observability', 'Inference-time policy adaptation'],
   links: [
     { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=uz2tAjwAAAAJ&hl=en' },
     { label: 'GitHub', href: 'https://github.com/arajshah' },
