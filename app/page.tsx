@@ -27,10 +27,10 @@ export default function Home() {
             />
             <div>
               <h1>{profile.name}</h1>
-              <p>Sc.M. in Computer Science</p>
               <a className="profile-university" href="https://www.brown.edu/" aria-label="Brown University">
                 <OrganizationWordmark name="Brown University" />
               </a>
+              <p>Sc.M. in Computer Science</p>
             </div>
           </div>
           <p className="profile-location"><ContactIcon name="Location" /> Providence, RI, USA</p>
@@ -101,21 +101,21 @@ export default function Home() {
 
           <section id="education">
             <h2>Education</h2>
-            <article className="academic-entry with-mark">
-              <OrganizationMark name="Brown University" />
+            <article className="academic-entry education-entry">
               <div>
                 <h3>Brown University</h3>
                 <p className="entry-meta">Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
                 <p><a href={profile.links[3].href}>Brown CS profile</a></p>
               </div>
+              <OrganizationWordmark name="Brown University" decorative />
             </article>
-            <article className="academic-entry with-mark">
-              <OrganizationMark name="Howard University" />
+            <article className="academic-entry education-entry">
               <div>
                 <h3>Howard University</h3>
                 <p className="entry-meta">B.Sc. in Computer Science and B.A. in Mathematics · Aug 2022–May 2026</p>
                 <p>GPA 4.0 / 4.0</p>
               </div>
+              <OrganizationWordmark name="Howard University" decorative />
             </article>
           </section>
 

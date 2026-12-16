@@ -27,9 +27,9 @@ export function OrganizationMark({ name, small = false }: { name: string; small?
 // Full, unmodified wordmarks from the organizations' published artwork.
 // The Google 2015 mark matches the 2023–2025 internship dates.
 const wordmarks: Record<string, { src: string; width: number; height: number }> = {
-  'Brown University': {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Brown_University_logo.svg',
-    width: 205, height: 37,
+  'Howard University': {
+    src: 'https://ouc.howard.edu/sites/ouc.howard.edu/files/styles/large/public/2024-06/HOWARD_CLOCKTOWER_LOGO_HORIZONTAL.png?itok=6yCL43vC',
+    width: 480, height: 201,
   },
   Google: {
     src: 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg',
@@ -42,6 +42,23 @@ const wordmarks: Record<string, { src: string; width: number; height: number }> 
 };
 
 export function OrganizationWordmark({ name, decorative = false }: { name: string; decorative?: boolean }) {
+  // Brown's own website uses this coat-of-arms image as a profile placeholder.
+  // Pair the unmodified artwork with the full university name in adjacent text.
+  if (name === 'Brown University') {
+    return (
+      <span className="organization-wordmark brown-signature" aria-hidden={decorative || undefined}>
+        <Image
+          src="https://anesthesiology.med.brown.edu/sites/default/files/styles/portrait_classic_xsml/public/2025-05/brown-coat-fpo%20%281%29_7.jpg?h=d2812226&itok=AjHRsq_p"
+          alt=""
+          width={48}
+          height={48}
+          unoptimized
+          referrerPolicy="no-referrer"
+        />
+        <span>Brown<br />University</span>
+      </span>
+    );
+  }
   const mark = wordmarks[name];
   if (!mark) return null;
   return (
