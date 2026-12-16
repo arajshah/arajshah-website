@@ -32,6 +32,7 @@ jobs:
           test -s out/robots.txt
           test -s out/sitemap.xml
           test -s out/images/araj-shah.jpg
+          test -s out/images/araj-shah-portrait.webp
           test -s out/Araj_Shah_CV.pdf
           test -s out/papers/mammography.webp
           test -s out/papers/emotion.webp
