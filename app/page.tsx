@@ -1,6 +1,7 @@
 // Homepage layout and structured academic profile metadata.
 import Image from 'next/image';
 import { Header } from '@/components/Header';
+import { ContactIcon, OrganizationMark } from '@/components/IdentityMarks';
 import { PublicationCard } from '@/components/PublicationCard';
 import { profile, publications, projects, research, experience, honors } from '@/content/site';
 import { siteUrl } from '@/content/url';
@@ -11,8 +12,8 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
       <div className="academic-layout">
+        <Header />
         <aside className="profile" aria-label="Araj Shah’s profile">
           <div className="profile-identity">
             <Image
@@ -30,16 +31,16 @@ export default function Home() {
             </div>
           </div>
           <ul className="profile-links" id="contact">
-            <li><span className="profile-icon" aria-hidden="true">●</span> Providence, RI, USA</li>
+            <li className="profile-location"><ContactIcon name="Location" /> Providence, RI, USA</li>
             <li>
               <a href={`mailto:${profile.email}`}>
-                <span className="profile-icon" aria-hidden="true">✉</span> Email
+                <ContactIcon name="Email" /> Email
               </a>
             </li>
             {profile.links.map(link => (
               <li key={link.href}>
                 <a href={link.href}>
-                  <span className="profile-icon" aria-hidden="true">{profileIcons[link.label]}</span> {link.label}
+                  <ContactIcon name={link.label} /> {link.label}
                 </a>
               </li>
             ))}
@@ -71,7 +72,7 @@ export default function Home() {
           </section>
 
           <section id="news">
-            <h2><span aria-hidden="true">🔥</span> News</h2>
+            <h2>News</h2>
             <ul>
               <li><strong>2026</strong> · Started the Computer Science Sc.M. program at Brown University.</li>
               <li><strong>2026</strong> · Received a Tau Beta Pi Fellowship.</li>
@@ -82,59 +83,74 @@ export default function Home() {
           </section>
 
           <section id="publications">
-            <h2><span aria-hidden="true">📝</span> Selected Publications</h2>
+            <h2>Selected Publications</h2>
             {publications.map(paper => <PublicationCard key={paper.id} paper={paper} />)}
           </section>
 
           <section id="honors">
-            <h2><span aria-hidden="true">🎖</span> Honors and Awards</h2>
+            <h2>Honors and Awards</h2>
             <ul>
               {honors.map(([year, title]) => <li key={title}><strong>{year}</strong> · {title}</li>)}
             </ul>
           </section>
 
           <section id="education">
-            <h2><span aria-hidden="true">📖</span> Education</h2>
-            <article className="academic-entry">
-              <h3>Brown University</h3>
-              <p>Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
-              <p><a href={profile.links[3].href}>Brown CS profile</a></p>
+            <h2>Education</h2>
+            <article className="academic-entry with-mark">
+              <OrganizationMark name="Brown University" />
+              <div>
+                <h3>Brown University</h3>
+                <p>Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
+                <p><a href={profile.links[3].href}>Brown CS profile</a></p>
+              </div>
             </article>
-            <article className="academic-entry">
-              <h3>Howard University</h3>
-              <p>B.Sc. in Computer Science and B.A. in Mathematics · Aug 2022–May 2026</p>
-              <p>GPA 4.0 / 4.0</p>
+            <article className="academic-entry with-mark">
+              <OrganizationMark name="Howard University" />
+              <div>
+                <h3>Howard University</h3>
+                <p>B.Sc. in Computer Science and B.A. in Mathematics · Aug 2022–May 2026</p>
+                <p>GPA 4.0 / 4.0</p>
+              </div>
             </article>
           </section>
 
           <section id="experience">
-            <h2><span aria-hidden="true">💻</span> Internships</h2>
+            <h2>Internships</h2>
             {experience.map(entry => (
-              <article className="academic-entry" key={entry.role}>
-                <h3>{entry.organization}</h3>
-                <p>{entry.role} · {entry.date}</p>
-                <p>{entry.description}</p>
+              <article className="academic-entry with-mark" key={entry.role}>
+                <OrganizationMark name={entry.organization} />
+                <div>
+                  <h3>{entry.organization}</h3>
+                  <p>{entry.role} · {entry.date}</p>
+                  <p>{entry.description}</p>
+                </div>
               </article>
             ))}
           </section>
 
           <section id="research">
-            <h2><span aria-hidden="true">🔬</span> Research Experience</h2>
+            <h2>Research Experience</h2>
             {research.map(entry => (
               <article className="academic-entry" key={entry.title}>
                 <h3>{entry.title}</h3>
-                <p>{entry.detail} · {entry.date}</p>
+                <p className="entry-affiliation">
+                  {entry.detail.startsWith('Howard University') && <OrganizationMark name="Howard University" small />}
+                  {entry.detail} · {entry.date}
+                </p>
                 <p>{entry.description}</p>
               </article>
             ))}
           </section>
 
           <section id="projects">
-            <h2><span aria-hidden="true">🛠</span> Selected Projects</h2>
+            <h2>Selected Projects</h2>
             {projects.map(project => (
               <article className="academic-entry" key={project.title}>
                 <h3>{project.title}</h3>
-                <p>{project.category} · {project.meta}</p>
+                <p className="entry-affiliation">
+                  {project.meta.startsWith('Howard University') && <OrganizationMark name="Howard University" small />}
+                  {project.category} · {project.meta}
+                </p>
                 <p>{project.description}</p>
                 {project.href && <p><a href={project.href} aria-label={`Code for ${project.title}`}>Code</a></p>}
               </article>
@@ -147,9 +163,3 @@ export default function Home() {
   );
 }
 
-const profileIcons: Record<string, string> = {
-  'Google Scholar': '◆',
-  GitHub: '◉',
-  LinkedIn: 'in',
-  'Brown CS': '↗',
-};

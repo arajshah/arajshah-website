@@ -3,10 +3,10 @@
 import { useState } from 'react';
 
 const links = [
-  ['About Me', '#about'],
+  ['About', '#about'],
   ['News', '#news'],
-  ['Selected Publications', '#publications'],
-  ['Honors and Awards', '#honors'],
+  ['Publications', '#publications'],
+  ['Honors', '#honors'],
   ['Education', '#education'],
   ['Internships', '#experience'],
   ['Research', '#research'],
@@ -20,7 +20,6 @@ export function Header() {
   return (
     <header className="masthead">
       <nav className="masthead-inner" aria-label="Main navigation">
-        <a className="home-link" href="#" onClick={() => setOpen(false)}>Homepage</a>
         <button
           className="menu-toggle"
           type="button"
@@ -29,7 +28,10 @@ export function Header() {
           aria-controls="main-nav"
           onClick={() => setOpen(!open)}
         >
-          <span aria-hidden="true">{open ? '×' : '☰'}</span>
+          <span>{open ? 'Close' : 'Menu'}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            {open ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
+          </svg>
         </button>
         <ul id="main-nav" className={open ? 'site-links is-open' : 'site-links'}>
           {links.map(([label, href]) => (
