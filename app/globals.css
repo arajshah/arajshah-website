@@ -114,10 +114,11 @@ a:hover { color: var(--text); }
 }
 .profile p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
 .profile-university { display: inline-flex; margin-top: 0.7rem; }
-.profile-university .organization-wordmark { width: 132px; height: auto; }
-.brown-signature { display: flex; align-items: center; gap: 0.4rem; text-align: left; color: #4e3629; }
-.brown-signature img { width: 36px; height: 42px; flex: 0 0 36px; object-fit: contain; }
-.brown-signature span { font-family: Georgia, "Times New Roman", serif; font-size: 0.98rem; line-height: 1.05; font-weight: 600; }
+.profile-university .organization-wordmark { width: auto; max-width: 100%; height: auto; }
+.brown-signature { display: flex; align-items: center; justify-content: center; gap: 0.4rem; text-align: left; color: #4e3629; }
+.brown-signature img { width: 27px; height: auto; flex: 0 0 27px; object-fit: contain; }
+.brown-signature span { font-family: Georgia, "Times New Roman", serif; font-size: 0.875rem; line-height: 1.2; font-weight: 600; white-space: nowrap; }
+.profile-university .brown-signature img { width: 29px; flex-basis: 29px; }
 .profile .profile-location { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.8rem; font-size: 0.78rem; }
 .profile-location .profile-icon { width: 14px; height: 14px; flex-basis: 14px; }
 .profile-links {
@@ -203,12 +204,15 @@ a:hover { color: var(--text); }
 .internship-entry, .education-entry { display: grid; grid-template-columns: minmax(0, 1fr) clamp(88px, 15vw, 132px); align-items: center; gap: 1.5rem; }
 .organization-wordmark { display: block; width: 100%; height: auto; object-fit: contain; }
 .internship-entry .organization-wordmark, .education-entry .organization-wordmark { max-height: 56px; justify-self: end; }
-.education-entry .brown-signature { justify-content: flex-end; }
+.education-entry { grid-template-columns: minmax(0, 1fr) 144px; }
+.education-entry .brown-signature { justify-content: flex-end; gap: 0.35rem; }
+.education-entry .brown-signature span { font-size: 0.8rem; }
 .organization-wordmark.brown-signature { display: flex; }
 @media (max-width: 480px) {
+  .education-entry { grid-template-columns: minmax(0, 1fr) 128px; }
   .education-entry .brown-signature { gap: 0.25rem; }
-  .education-entry .brown-signature img { width: 26px; height: 34px; flex-basis: 26px; }
-  .education-entry .brown-signature span { font-size: 0.76rem; }
+  .education-entry .brown-signature img { width: 23px; height: auto; flex-basis: 23px; }
+  .education-entry .brown-signature span { font-size: 0.75rem; }
 }
 .academic-entry:last-child, .publication:last-child { border-bottom: 0; }
 @media (max-width: 480px) {
@@ -290,3 +294,5 @@ a:hover { color: var(--text); }
 @media (max-width: 480px) {
   .site-footer { margin-top: 2rem; }
 }
+
+.site-footer .asset-credit { flex-basis: 100%; font-size: 0.65rem; color: var(--muted); }

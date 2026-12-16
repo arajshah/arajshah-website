@@ -176,6 +176,7 @@ export default function Home() {
                 />
               </a>
             )}
+            <small className="asset-credit">Brown coat of arms: <a href="https://commons.wikimedia.org/wiki/File:Brown_Coat_of_Arms.svg">Hstoops</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified).</small>
           </footer>
         </main>
       </div>

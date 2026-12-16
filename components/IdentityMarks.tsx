@@ -42,20 +42,20 @@ const wordmarks: Record<string, { src: string; width: number; height: number }> 
 };
 
 export function OrganizationWordmark({ name, decorative = false }: { name: string; decorative?: boolean }) {
-  // Brown's own website uses this coat-of-arms image as a profile placeholder.
-  // Pair the unmodified artwork with the full university name in adjacent text.
+  // Full-color vector coat of arms, by Hstoops (CC BY-SA 4.0).
+  // https://commons.wikimedia.org/wiki/File:Brown_Coat_of_Arms.svg
   if (name === 'Brown University') {
     return (
       <span className="organization-wordmark brown-signature" aria-hidden={decorative || undefined}>
         <Image
-          src="https://anesthesiology.med.brown.edu/sites/default/files/styles/portrait_classic_xsml/public/2025-05/brown-coat-fpo%20%281%29_7.jpg?h=d2812226&itok=AjHRsq_p"
+          src="https://upload.wikimedia.org/wikipedia/commons/5/50/Brown_Coat_of_Arms.svg"
           alt=""
-          width={48}
-          height={48}
+          width={307}
+          height={444}
           unoptimized
           referrerPolicy="no-referrer"
         />
-        <span>Brown<br />University</span>
+        <span>Brown University</span>
       </span>
     );
   }
