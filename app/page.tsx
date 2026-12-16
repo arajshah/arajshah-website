@@ -8,7 +8,34 @@ import { profile, publications, experience, honors } from '@/content/site';
 import { siteUrl, isPublicSite } from '@/content/url';
 
 export default function Home() {
-  const schema={'@context':'https://schema.org','@graph':[{'@type':'Person','@id':`${siteUrl}/#araj`,name:profile.name,url:siteUrl,email:profile.email,description:profile.description,affiliation:{'@type':'CollegeOrUniversity',name:'Brown University',url:'https://www.brown.edu/'},alumniOf:{'@type':'CollegeOrUniversity',name:'Howard University'},sameAs:profile.links.map(l=>l.href),knowsAbout:profile.researchInterests},...publications.map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(name=>({'@type':'Person',name})),url:p.links[0].href,...(p.venue!=='Manuscript / preprint'?{datePublished:p.year,isPartOf:{'@type':'PublicationVolume',name:p.venue}}:{creativeWorkStatus:'Preprint'})}))]};
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${siteUrl}/#araj`,
+        name: profile.name,
+        url: siteUrl,
+        email: profile.email,
+        description: profile.description,
+        affiliation: { '@type': 'CollegeOrUniversity', name: 'Brown University', url: 'https://www.brown.edu/' },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: 'Howard University' },
+        sameAs: profile.links.map(link => link.href),
+        knowsAbout: profile.researchInterests,
+      },
+      ...publications.map(paper => ({
+        '@type': paper.courseReport ? 'Report' : 'ScholarlyArticle',
+        headline: paper.title,
+        author: paper.authors.map(name => ({ '@type': 'Person', name })),
+        url: new URL(paper.links[0].href, siteUrl).href,
+        ...(paper.courseReport
+          ? { dateCreated: paper.year }
+          : paper.venue === 'Manuscript / preprint'
+            ? { creativeWorkStatus: 'Preprint' }
+            : { datePublished: paper.year, isPartOf: { '@type': 'PublicationVolume', name: paper.venue } }),
+      })),
+    ],
+  };
 
   return (
     <>

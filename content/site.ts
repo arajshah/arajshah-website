@@ -16,10 +16,34 @@ export const profile = {
 };
 export type Publication = {
   id: string; title: string; authors: string[]; venue: string; year: string;
-  summary: string; image: string; imageAlt: string; award?: string;
+  summary: string; image: string; imageAlt: string; award?: string; courseReport?: boolean;
   links: {label: string; href: string}[];
 };
 export const publications: Publication[] = [
+  {
+    id: 'decodability-predictability-gap',
+    title: 'The Decodability–Predictability Gap in Latent World Models',
+    authors: ['Araj Shah', 'Sriniketh Vangaru', 'Om Nitin Patil', 'Karan Hanswadkar', 'Alp Guneri'],
+    venue: 'Brown University · CSCI 2952X course report',
+    year: '2026',
+    courseReport: true,
+    summary: 'Measures how well latent world models decode physical position and forecast motion, and tests ways to improve multi-step predictions.',
+    image: '/papers/decodability-predictability-gap.webp',
+    imageAlt: 'Observed-position and forecast-displacement errors for latent world models in U-Maze and Two-Rooms.',
+    links: [{ label: 'PDF', href: '/papers/decodability-predictability-gap.pdf' }],
+  },
+  {
+    id: 'control-relevant-physical-representations',
+    title: 'Learning Control-Relevant Physical Representations from Informative Interventions',
+    authors: ['Araj Shah', 'Ignas Karvelis', 'Thu Luu'],
+    venue: 'Brown University · CSCI 2951X course report',
+    year: '2026',
+    courseReport: true,
+    summary: 'Studies when simulated interventions reveal physical properties, how trajectory supervision affects representations, and how world-model errors affect action selection.',
+    image: '/papers/control-relevant-physical-representations.webp',
+    imageAlt: 'Mass and friction prediction errors versus the number of observed interventions.',
+    links: [{ label: 'PDF', href: '/papers/control-relevant-physical-representations.pdf' }],
+  },
   {
     id:'emotion',
     title:'AI4PC-Howard University and BisonAI4PC at SemEval-2026 Task 2: Fine-Tuning DistilBERT, DeBERTa and ModernBERT for Valence–Arousal Prediction and Change Estimation',
