@@ -7,7 +7,7 @@
   --link: #224b8d;
   --nav: #7a8288;
   --nav-hover: #5b6266;
-  --layout-width: 925px;
+  --layout-width: 1100px;
   --masthead-height: 52px;
   font-size: 15px;
   scroll-padding-top: calc(var(--masthead-height) + 1rem);
@@ -139,7 +139,7 @@ a:hover {
 }
 
 .academic-layout {
-  max-width: var(--layout-width);
+  max-width: 730px;
   margin: 1rem auto 2rem;
   padding-inline: 1rem;
 }
@@ -155,10 +155,14 @@ a:hover {
 }
 
 .profile-photo {
+  display: block;
+  flex-shrink: 0;
   width: 75px;
+  height: 75px;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
 }
 
 .profile h1 {
@@ -302,8 +306,9 @@ a:hover {
 @media (min-width: 925px) {
   .academic-layout {
     display: grid;
-    grid-template-columns: 15.25% minmax(0, 1fr);
-    gap: 5.1%;
+    max-width: 930px;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 2rem;
     align-items: start;
   }
 
@@ -317,9 +322,8 @@ a:hover {
   }
 
   .profile-photo {
-    width: 100%;
-    max-width: 175px;
-    padding: 5px;
+    width: 144px;
+    height: 144px;
     border: 1px solid var(--border);
   }
 
@@ -361,9 +365,11 @@ a:hover {
   }
 }
 
-@media (min-width: 1280px) {
-  :root {
-    --layout-width: 1280px;
+/* Balance the profile column with whitespace so the reading column is centered. */
+@media (min-width: 1100px) {
+  .academic-layout {
+    max-width: var(--layout-width);
+    grid-template-columns: 160px minmax(0, 1fr) 160px;
   }
 }
 
