@@ -107,7 +107,7 @@ export default function Home() {
                 <p className="entry-meta">Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
                 <p><a href={profile.links[3].href}>Brown CS profile</a></p>
               </div>
-              <OrganizationWordmark name="Brown University" decorative wordmarkOnly />
+              <OrganizationWordmark name="Brown University" decorative crestOnly />
             </article>
             <article className="academic-entry education-entry">
               <div>
@@ -176,7 +176,7 @@ export default function Home() {
                 />
               </a>
             )}
-            <small className="asset-credit">Brown coat of arms: <a href="https://commons.wikimedia.org/wiki/File:Brown_Coat_of_Arms.svg">Hstoops</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified).</small>
+            <small className="asset-credit">Brown coat of arms: <a href="https://en.wikipedia.org/wiki/Brown_University">Wikipedia</a>.</small>
           </footer>
         </main>
       </div>

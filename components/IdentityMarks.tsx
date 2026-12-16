@@ -27,10 +27,6 @@ export function OrganizationMark({ name, small = false }: { name: string; small?
 // Full, unmodified wordmarks from the organizations' published artwork.
 // The Google 2015 mark matches the 2023–2025 internship dates.
 const wordmarks: Record<string, { src: string; width: number; height: number }> = {
-  'Brown University': {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Brown_University_logo.svg',
-    width: 205, height: 37,
-  },
   'Howard University': {
     src: 'https://ouc.howard.edu/sites/ouc.howard.edu/files/styles/large/public/2024-06/HOWARD_CLOCKTOWER_LOGO_HORIZONTAL.png?itok=6yCL43vC',
     width: 480, height: 201,
@@ -45,21 +41,20 @@ const wordmarks: Record<string, { src: string; width: number; height: number }> 
   },
 };
 
-export function OrganizationWordmark({ name, decorative = false, wordmarkOnly = false }: { name: string; decorative?: boolean; wordmarkOnly?: boolean }) {
-  // Full-color vector coat of arms, by Hstoops (CC BY-SA 4.0).
-  // https://commons.wikimedia.org/wiki/File:Brown_Coat_of_Arms.svg
-  if (name === 'Brown University' && !wordmarkOnly) {
+export function OrganizationWordmark({ name, decorative = false, crestOnly = false }: { name: string; decorative?: boolean; crestOnly?: boolean }) {
+  // Exact coat of arms used in the English Wikipedia Brown University infobox.
+  if (name === 'Brown University') {
     return (
-      <span className="organization-wordmark brown-signature" aria-hidden={decorative || undefined}>
+      <span className={crestOnly ? 'organization-wordmark brown-signature brown-crest-only' : 'organization-wordmark brown-signature'} aria-hidden={decorative || undefined}>
         <Image
-          src="https://upload.wikimedia.org/wikipedia/commons/5/50/Brown_Coat_of_Arms.svg"
-          alt=""
-          width={307}
-          height={444}
+          src="https://upload.wikimedia.org/wikipedia/en/thumb/5/50/Shield_of_Brown_University.svg/330px-Shield_of_Brown_University.svg.png"
+          alt={crestOnly && !decorative ? 'Brown University coat of arms' : ''}
+          width={330}
+          height={528}
           unoptimized
           referrerPolicy="no-referrer"
         />
-        <span>Brown University</span>
+        {!crestOnly && <span>Brown University</span>}
       </span>
     );
   }
