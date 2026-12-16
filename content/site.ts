@@ -96,5 +96,5 @@ export const experience = [
 ];
 export const honors = [
  ['May 2026','Tau Beta Pi Fellowship'],['Mar 2025','Bison Bytes · Machine Learning Track Winner'],['Jun 2024','Generation Google Scholarship'],['Feb 2023, Feb 2024','NBCUniversal Academy Scholarship'],
- ['2023','Goldman Sachs Market Madness Scholarship'],
+ ['2023','Goldman Sachs HBCU Market Madness Scholarship'],
 ];
