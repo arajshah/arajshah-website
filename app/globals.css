@@ -150,6 +150,20 @@ a:hover { color: var(--text); }
 .academic-content ul { margin: 0.5rem 0 1rem; padding-inline-start: 1.15rem; list-style: disc; }
 .academic-content li { margin-block-end: 0.45rem; }
 .academic-content .dated-list { list-style: none; margin: 0; padding: 0; }
+.academic-content .news-list {
+  max-height: 18rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c9c7ca transparent;
+  scrollbar-gutter: stable;
+  padding-right: 0.6rem;
+}
+.academic-content .news-scroll-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
 .academic-content .dated-list li {
   display: grid;
   grid-template-columns: minmax(4.75rem, 7rem) minmax(0, 1fr);

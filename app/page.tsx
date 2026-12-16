@@ -1,6 +1,7 @@
 // Homepage layout and structured academic profile metadata.
 import Image from 'next/image';
 import { Header } from '@/components/Header';
+import { NewsList } from '@/components/NewsList';
 import { ContactIcon, OrganizationWordmark } from '@/components/IdentityMarks';
 import { PublicationCard } from '@/components/PublicationCard';
 import { profile, publications, experience, honors } from '@/content/site';
@@ -53,8 +54,14 @@ export default function Home() {
           <section id="about" aria-label="About me">
             <p>
               Hi, I’m a Computer Science Sc.M. student at{' '}
-              <a href="https://www.brown.edu/">Brown University</a>. Before Brown, I earned
-              a B.Sc. in Computer Science at Howard University.
+              <a href="https://www.brown.edu/">Brown University</a>.
+            </p>
+            <p>
+              Before Brown, I earned my bachelor’s degree in Computer Science at{' '}
+              <a href="https://howard.edu/">Howard University</a>. My undergraduate research focused on mathematical modeling, representation learning, and temporal prediction.
+              I was advised by Dr. <a href="https://profiles.howard.edu/katharine-gurski">Katharine Gurski</a> on mathematical modeling of biological dynamics and Dr.{' '}
+              <a href="https://profiles.howard.edu/saurav-aryal">Saurav Aryal</a> on learning representations for speech and emotion dynamics.
+              I also conducted research on deep learning for medical image analysis under the guidance of Dr. <a href="https://csci100.org/staff/">Vijay Chaudhary</a>.
             </p>
             <p>
               My research lies at the intersection of <strong>reinforcement learning</strong>,{' '}
@@ -75,13 +82,20 @@ export default function Home() {
 
           <section id="news">
             <h2>News</h2>
-            <ul className="dated-list">
-              <li><time dateTime="2026-09">Sep 2026</time><span>Started the Computer Science Sc.M. program at Brown University.</span></li>
-              <li><time dateTime="2026-05">May 2026</time><span>Received a Tau Beta Pi Fellowship.</span></li>
-              <li><time dateTime="2026-05">May 2026</time><span>Our mammography paper received the Reviewers’ Choice Best Paper award at IEMTRONICS.</span></li>
-              <li><time dateTime="2026-02">Feb 2026</time><span>Published work on longitudinal valence–arousal prediction at SemEval.</span></li>
-              <li><time dateTime="2025-03">Mar 2025</time><span>Won the Machine Learning track at Bison Bytes.</span></li>
-            </ul>
+            <NewsList>
+              <li><time dateTime="2026-09">Sep 2026</time><span>I started my Computer Science Sc.M. program at <a href="https://www.brown.edu/">Brown University</a>.</span></li>
+              <li><time dateTime="2026-05">May 2026</time><span>I was awarded the <a href="https://www.tbp.org/fellowships.cfm">Tau Beta Pi Fellowship</a>. Thank you to <a href="https://www.tbp.org/">Tau Beta Pi</a> for supporting my graduate studies.</span></li>
+              <li><time dateTime="2026-05">May 2026</time><span>I joined <a href="https://www.qualcomm.com/">Qualcomm</a> as a Software Engineering Intern, working on neural network inference for <a href="https://www.qualcomm.com/processors/hexagon">Snapdragon’s NPU</a>.</span></li>
+              <li><time dateTime="2026-05">May 2026</time><span>I graduated summa cum laude from <a href="https://howard.edu/">Howard University</a> with a 4.0 GPA.</span></li>
+              <li><time dateTime="2026-05">May 2026</time><span>Our mammography paper received the Reviewers’ Choice Best Paper Award at <a href="https://iemtronics.org/">IEMTRONICS</a>.</span></li>
+              <li><time dateTime="2026-02">Feb 2026</time><span>We completed our <a href="https://aclanthology.org/2026.semeval-1.89/">work on longitudinal valence–arousal prediction</a> for SemEval.</span></li>
+              <li><time dateTime="2025-05">May 2025</time><span>I started my internship at <a href="https://www.google.com/">Google</a>, working on Gmail Security.</span></li>
+              <li><time dateTime="2025-03">Mar 2025</time><span>Our team won the Machine Learning track at the <a href="https://bisonbytes-2025-hackathon.devpost.com/">Bison Bytes Hackathon</a>.</span></li>
+              <li><time dateTime="2024-05">May 2024</time><span>I started my internship at <a href="https://www.google.com/">Google</a>, working on Android.</span></li>
+              <li><time dateTime="2023-08">Aug 2023</time><span>I joined the <a href="https://oceanx.org/press-room/oceanx-launches-historic-partnership-with-howard-university/">OceanX Young Explorers Program</a> and participated in a scientific expedition in the North Sea.</span></li>
+              <li><time dateTime="2023-05">May 2023</time><span>I joined <a href="https://www.google.com/">Google</a> for my first software engineering internship, working on Google Chat.</span></li>
+              <li><time dateTime="2022-08">Aug 2022</time><span>I began my bachelor’s degree in Computer Science at <a href="https://howard.edu/">Howard University</a>.</span></li>
+            </NewsList>
           </section>
 
           <section id="publications">
