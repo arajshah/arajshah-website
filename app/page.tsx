@@ -52,7 +52,7 @@ export default function Home() {
         <main id="main" className="academic-content" tabIndex={-1}>
           <section id="about" aria-label="About me">
             <p>
-              Hi, I’m {profile.name}, a Computer Science Sc.M. student at{' '}
+              Hi, I’m a Computer Science Sc.M. student at{' '}
               <a href="https://www.brown.edu/">Brown University</a>. Before Brown, I earned
               a B.Sc. in Computer Science at Howard University.
             </p>
@@ -103,16 +103,22 @@ export default function Home() {
             <h2>Education</h2>
             <article className="academic-entry education-entry">
               <div>
-                <h3>Brown University</h3>
-                <p className="entry-meta">Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
+                <div className="entry-heading">
+                  <h3>Brown University</h3>
+                  <span className="entry-period">Aug 2026 – May 2028 (Expected)</span>
+                </div>
+                <p className="entry-meta entry-subtitle">Sc.M. in Computer Science</p>
                 <p><a href={profile.links[3].href}>Brown CS profile</a></p>
               </div>
               <OrganizationWordmark name="Brown University" decorative crestOnly />
             </article>
             <article className="academic-entry education-entry">
               <div>
-                <h3>Howard University</h3>
-                <p className="entry-meta">B.Sc. in Computer Science · Aug 2022–May 2026</p>
+                <div className="entry-heading">
+                  <h3>Howard University</h3>
+                  <span className="entry-period">Aug 2022 – May 2026</span>
+                </div>
+                <p className="entry-meta entry-subtitle">B.Sc. in Computer Science</p>
                 <p>GPA 4.0 / 4.0</p>
               </div>
               <OrganizationWordmark name="Howard University" decorative />
@@ -124,8 +130,11 @@ export default function Home() {
             {experience.map(entry => (
               <article className="academic-entry internship-entry" key={entry.role}>
                 <div>
-                  <h3>{entry.organization}</h3>
-                  <p className="entry-meta">{entry.role} <span className="meta-separator">·</span> {entry.date}</p>
+                  <div className="entry-heading">
+                    <h3>{entry.organization}</h3>
+                    <span className="entry-period">{entry.date}</span>
+                  </div>
+                  <p className="entry-meta entry-subtitle">{entry.role}</p>
                   <p>{entry.description}</p>
                 </div>
                 <OrganizationWordmark name={entry.organization} decorative />

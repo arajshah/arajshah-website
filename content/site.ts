@@ -59,10 +59,10 @@ export const research = [
  {title:'Temporal emotion trajectory modeling',date:'Sep 2025–present',detail:'Howard University EECS · Saurav Aryal',description:'Longitudinal valence–arousal models and user-aware forecasting with reproducible evaluation.'},
 ];
 export const experience = [
- {organization:'Qualcomm',role:'Software Engineering Intern · Hexagon NPU',date:'May–Aug 2026',description:'Operator-level validation and performance profiling for quantized neural networks on the QNN and Hexagon/HTP inference stack.'},
- {organization:'Google',role:'Software Engineering Intern · Gmail Security',date:'May–Aug 2025',description:'Distributed data infrastructure for ML inference and adaptive anomaly detection for security signals.'},
- {organization:'Google',role:'Software Engineering Intern · Privacy Sandbox',date:'May–Aug 2024',description:'Reproducible testing infrastructure for Attribution Reporting APIs across Chrome and Android.'},
- {organization:'Google',role:'Software Engineering Intern · Google Chat',date:'May–Aug 2023',description:'Android file-sharing features, from architecture and implementation through testing and launch.'},
+ {organization:'Qualcomm',role:'Software Engineering Intern, Hexagon NPU',date:'May – Aug 2026',description:'Operator-level validation and performance profiling for quantized neural networks on the QNN and Hexagon/HTP inference stack.'},
+ {organization:'Google',role:'Software Engineering Intern, Gmail Security',date:'May – Aug 2025',description:'Distributed data infrastructure for ML inference and adaptive anomaly detection for security signals.'},
+ {organization:'Google',role:'Software Engineering Intern, Privacy Sandbox',date:'May – Aug 2024',description:'Reproducible testing infrastructure for Attribution Reporting APIs across Chrome and Android.'},
+ {organization:'Google',role:'Software Engineering Intern, Google Chat',date:'May – Aug 2023',description:'Android file-sharing features, from architecture and implementation through testing and launch.'},
 ];
 export const honors = [
  ['2026','Tau Beta Pi Fellowship'],['2025','Bison Bytes · Machine Learning Track Winner'],['2024','Generation Google Scholarship'],['2023, 2024','NBCUniversal Academy Scholarship'],
