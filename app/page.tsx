@@ -15,15 +15,21 @@ export default function Home() {
       <div className="academic-layout">
         <aside className="profile" aria-label="Araj Shah’s profile">
           <div className="profile-identity">
-            <Image
-              className="profile-photo"
-              src="/images/araj-shah.jpg"
-              alt={profile.name}
-              width={144}
-              height={144}
-              sizes="(min-width: 925px) 144px, 75px"
-              priority
-            />
+            <div className="profile-photo relative overflow-hidden">
+              <Image
+                src="/images/araj-shah.jpg"
+                alt={profile.name}
+                fill
+                sizes="(min-width: 925px) 312px, 163px"
+                priority
+                style={{
+                  objectFit: 'cover',
+                  objectPosition: 'center',
+                  transform: 'scale(1.625)',
+                  transformOrigin: '73% 100%',
+                }}
+              />
+            </div>
             <div>
               <h1>{profile.name}</h1>
               <p>Sc.M. student at Brown University</p>
