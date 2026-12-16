@@ -1,12 +1,14 @@
 /* Minimal academic layout, with a quiet right-hand navigation rail. */
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  --text: #252525;
-  --muted: #646464;
-  --border: #e8e7e3;
-  --link: #354e68;
+  --canvas: #faf9f6;
+  --text: #25242a;
+  --muted: #625e65;
+  --border: #dedbd5;
+  --link: #34465c;
+  --heading-font: "Noto Serif JP", Georgia, "Times New Roman", serif;
   --layout-width: 1280px;
   font-size: 16px;
   scroll-padding-top: 1.5rem;
@@ -15,10 +17,10 @@
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--canvas);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 a { color: var(--link); }
@@ -32,7 +34,7 @@ a:hover { color: var(--text); }
   left: 0.5rem;
   z-index: 30;
   padding: 0.5rem 1rem;
-  background: #fff;
+  background: var(--canvas);
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
@@ -70,7 +72,7 @@ a:hover { color: var(--text); }
   min-width: 10rem;
   max-height: 75vh;
   overflow-y: auto;
-  background: #fff;
+  background: var(--canvas);
   border: 1px solid var(--border);
   padding: 0.65rem 1rem;
 }
@@ -79,9 +81,16 @@ a:hover { color: var(--text); }
   color: var(--muted);
   font-size: 0.875rem;
   text-decoration: none;
-  padding-block: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  border-left: 2px solid transparent;
 }
-.site-links a:hover, .site-links a:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: 0.25em; }
+.site-links a:hover, .site-links a:focus-visible { color: var(--text); }
+.site-links a[aria-current="location"] {
+  border-left-color: var(--link);
+  background: #eae9e6;
+  color: var(--link);
+  font-weight: 600;
+}
 
 .profile { grid-area: profile; min-width: 0; }
 .profile-identity { display: flex; align-items: center; gap: 1rem; }
@@ -97,36 +106,38 @@ a:hover { color: var(--text); }
 }
 .profile h1 {
   margin: 0;
-  font-family: "Manrope", Arial, Helvetica, sans-serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--heading-font);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1.3;
 }
 .profile p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+.profile-university { display: inline-flex; margin-top: 0.7rem; }
+.profile-university .organization-wordmark { width: 118px; height: auto; }
+.profile .profile-location { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.8rem; font-size: 0.78rem; }
+.profile-location .profile-icon { width: 14px; height: 14px; flex-basis: 14px; }
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  color: var(--muted);
+  gap: 0.25rem;
+  margin-top: 0.85rem;
+  color: var(--text);
 }
-.profile-links a, .profile-location { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; }
-.profile-links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
-.profile-icon { display: inline-block; width: 16px; height: 16px; flex: 0 0 16px; }
+.profile-links a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 36px; color: inherit; }
+.profile-links a:hover { color: var(--link); }
+.profile-icon { display: inline-block; width: 19px; height: 19px; flex: 0 0 19px; }
 
 .academic-content { grid-area: content; min-width: 0; overflow-wrap: break-word; }
 .academic-content section { scroll-margin-top: 1rem; }
-.academic-content section + section { margin-top: 2.75rem; }
+.academic-content section + section { margin-top: 2.65rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
 .academic-content h2 {
   margin: 0 0 1.1rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--border);
-  font-family: "Manrope", Arial, Helvetica, sans-serif;
-  font-size: 1.5rem;
+  padding-bottom: 0;
+  font-family: var(--heading-font);
+  font-size: 1.65rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.4;
 }
 .academic-content h3 { margin: 0 0 0.35rem; font-size: 1rem; font-weight: 600; line-height: 1.45; }
@@ -134,6 +145,24 @@ a:hover { color: var(--text); }
 .academic-content a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .academic-content ul { margin: 0.5rem 0 1rem; padding-inline-start: 1.15rem; list-style: disc; }
 .academic-content li { margin-block-end: 0.45rem; }
+.academic-content .dated-list { list-style: none; margin: 0; padding: 0; }
+.academic-content .dated-list li {
+  display: grid;
+  grid-template-columns: minmax(4.75rem, 7rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.1rem;
+  margin: 0;
+  padding-block: 0.45rem;
+}
+.dated-list time, .dated-list .entry-date {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.045em;
+  border-right: 1px solid var(--border);
+  padding-right: 0.65rem;
+  align-self: stretch;
+}
 
 .publication {
   display: flex;
@@ -153,7 +182,12 @@ a:hover { color: var(--text); }
 .paper-image img { object-fit: contain; }
 .paper-content { width: 100%; }
 .paper-content p { margin-bottom: 0.4rem; }
-.paper-venue { color: var(--muted); font-size: 0.9em; font-style: italic; }
+.paper-venue { color: var(--muted); font-size: 0.88em; }
+.paper-authors { font-size: 0.92em; }
+.paper-award { color: #79552f; font-weight: 600; }
+.paper-content .paper-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.65rem; font-size: 0.85rem; }
+.paper-links a { text-decoration: none; border-bottom: 1px solid var(--border); }
+.paper-links a:hover { border-color: var(--link); }
 
 .academic-entry { padding-block: 1rem; border-bottom: 1px solid var(--border); }
 .academic-entry p { margin: 0.2rem 0; }
@@ -161,6 +195,17 @@ a:hover { color: var(--text); }
 .organization-mark { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
 .organization-mark-small { width: 18px; height: 18px; }
 .entry-affiliation { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.entry-meta, .entry-affiliation { color: var(--muted); font-size: 0.88rem; }
+.meta-separator { padding-inline: 0.15rem; }
+.internship-entry { display: grid; grid-template-columns: minmax(0, 1fr) clamp(72px, 14vw, 120px); align-items: center; gap: 1.5rem; }
+.organization-wordmark { display: block; width: 100%; height: auto; object-fit: contain; }
+.internship-entry .organization-wordmark { max-height: 42px; justify-self: end; }
+.academic-entry:last-child, .publication:last-child { border-bottom: 0; }
+@media (max-width: 480px) {
+  .academic-content .dated-list li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.65rem; }
+  .dated-list .entry-date { letter-spacing: 0; font-size: 0.75rem; }
+  .internship-entry { gap: 0.75rem; }
+}
 
 @media (min-width: 768px) {
   .publication { flex-direction: row; gap: 1.5rem; }
@@ -176,10 +221,11 @@ a:hover { color: var(--text); }
     column-gap: 2.5rem;
     row-gap: 1.25rem;
   }
-  .profile { position: sticky; top: 2rem; }
+  .profile { position: sticky; top: 2rem; text-align: center; }
   .profile-identity { display: block; }
-  .profile-photo { width: 144px; height: 144px; margin-bottom: 1rem; }
-  .profile-links { display: grid; gap: 0.5rem; }
+  .profile-photo { width: 144px; height: 144px; margin: 0 auto 1.15rem; }
+  .profile .profile-location { justify-content: center; }
+  .profile-links { justify-content: center; gap: 0; }
 }
 
 @media (min-width: 1100px) {
@@ -199,6 +245,6 @@ a:hover { color: var(--text); }
     max-height: none;
     padding: 0;
     border: 0;
-    text-align: right;
+    text-align: left;
   }
 }

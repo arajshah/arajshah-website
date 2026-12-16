@@ -1,7 +1,7 @@
 // Homepage layout and structured academic profile metadata.
 import Image from 'next/image';
 import { Header } from '@/components/Header';
-import { ContactIcon, OrganizationMark } from '@/components/IdentityMarks';
+import { ContactIcon, OrganizationMark, OrganizationWordmark } from '@/components/IdentityMarks';
 import { PublicationCard } from '@/components/PublicationCard';
 import { profile, publications, projects, research, experience, honors } from '@/content/site';
 import { siteUrl } from '@/content/url';
@@ -27,20 +27,23 @@ export default function Home() {
             />
             <div>
               <h1>{profile.name}</h1>
-              <p>Sc.M. student at Brown University</p>
+              <p>Sc.M. in Computer Science</p>
+              <a className="profile-university" href="https://www.brown.edu/" aria-label="Brown University">
+                <OrganizationWordmark name="Brown University" />
+              </a>
             </div>
           </div>
-          <ul className="profile-links" id="contact">
-            <li className="profile-location"><ContactIcon name="Location" /> Providence, RI, USA</li>
+          <p className="profile-location"><ContactIcon name="Location" /> Providence, RI, USA</p>
+          <ul className="profile-links" id="contact" aria-label="Contact and academic profiles">
             <li>
-              <a href={`mailto:${profile.email}`}>
-                <ContactIcon name="Email" /> Email
+              <a href={`mailto:${profile.email}`} aria-label="Email" title="Email">
+                <ContactIcon name="Email" />
               </a>
             </li>
             {profile.links.map(link => (
               <li key={link.href}>
-                <a href={link.href}>
-                  <ContactIcon name={link.label} /> {link.label}
+                <a href={link.href} aria-label={link.label} title={link.label}>
+                  <ContactIcon name={link.label} />
                 </a>
               </li>
             ))}
@@ -73,12 +76,12 @@ export default function Home() {
 
           <section id="news">
             <h2>News</h2>
-            <ul>
-              <li><strong>2026</strong> · Started the Computer Science Sc.M. program at Brown University.</li>
-              <li><strong>2026</strong> · Received a Tau Beta Pi Fellowship.</li>
-              <li><strong>2026</strong> · Our mammography paper received the Reviewers’ Choice Best Paper award at IEMTRONICS.</li>
-              <li><strong>2026</strong> · Published work on longitudinal valence–arousal prediction at SemEval.</li>
-              <li><strong>2025</strong> · Won the Machine Learning track at Bison Bytes.</li>
+            <ul className="dated-list">
+              <li><time dateTime="2026">2026</time><span>Started the Computer Science Sc.M. program at Brown University.</span></li>
+              <li><time dateTime="2026">2026</time><span>Received a Tau Beta Pi Fellowship.</span></li>
+              <li><time dateTime="2026">2026</time><span>Our mammography paper received the Reviewers’ Choice Best Paper award at IEMTRONICS.</span></li>
+              <li><time dateTime="2026">2026</time><span>Published work on longitudinal valence–arousal prediction at SemEval.</span></li>
+              <li><time dateTime="2025">2025</time><span>Won the Machine Learning track at Bison Bytes.</span></li>
             </ul>
           </section>
 
@@ -89,8 +92,10 @@ export default function Home() {
 
           <section id="honors">
             <h2>Honors and Awards</h2>
-            <ul>
-              {honors.map(([year, title]) => <li key={title}><strong>{year}</strong> · {title}</li>)}
+            <ul className="dated-list">
+              {honors.map(([year, title]) => (
+                <li key={title}><span className="entry-date">{year}</span><span>{title}</span></li>
+              ))}
             </ul>
           </section>
 
@@ -100,7 +105,7 @@ export default function Home() {
               <OrganizationMark name="Brown University" />
               <div>
                 <h3>Brown University</h3>
-                <p>Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
+                <p className="entry-meta">Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
                 <p><a href={profile.links[3].href}>Brown CS profile</a></p>
               </div>
             </article>
@@ -108,7 +113,7 @@ export default function Home() {
               <OrganizationMark name="Howard University" />
               <div>
                 <h3>Howard University</h3>
-                <p>B.Sc. in Computer Science and B.A. in Mathematics · Aug 2022–May 2026</p>
+                <p className="entry-meta">B.Sc. in Computer Science and B.A. in Mathematics · Aug 2022–May 2026</p>
                 <p>GPA 4.0 / 4.0</p>
               </div>
             </article>
@@ -117,13 +122,13 @@ export default function Home() {
           <section id="experience">
             <h2>Internships</h2>
             {experience.map(entry => (
-              <article className="academic-entry with-mark" key={entry.role}>
-                <OrganizationMark name={entry.organization} />
+              <article className="academic-entry internship-entry" key={entry.role}>
                 <div>
                   <h3>{entry.organization}</h3>
-                  <p>{entry.role} · {entry.date}</p>
+                  <p className="entry-meta">{entry.role} <span className="meta-separator">·</span> {entry.date}</p>
                   <p>{entry.description}</p>
                 </div>
+                <OrganizationWordmark name={entry.organization} decorative />
               </article>
             ))}
           </section>

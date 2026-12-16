@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const links = [
   ['About', '#about'],
@@ -16,6 +16,41 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('#about');
+
+  useEffect(() => {
+    const sections = links
+      .filter(([, href]) => href.startsWith('#'))
+      .map(([, href]) => document.getElementById(href.slice(1)))
+      .filter((section): section is HTMLElement => section !== null);
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const threshold = Math.min(160, window.innerHeight * 0.25);
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= threshold) current = section;
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+        current = sections[sections.length - 1];
+      }
+      if (current) setActive('#' + current.id);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <header className="masthead">
@@ -35,7 +70,9 @@ export function Header() {
         </button>
         <ul id="main-nav" className={open ? 'site-links is-open' : 'site-links'}>
           {links.map(([label, href]) => (
-            <li key={href}><a href={href} onClick={() => setOpen(false)}>{label}</a></li>
+            <li key={href}>
+              <a href={href} aria-current={active === href ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>
+            </li>
           ))}
         </ul>
       </nav>

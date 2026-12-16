@@ -9,7 +9,7 @@ export function PublicationCard({ paper }: { paper: Publication }) {
       </a>
       <div className="paper-content">
         <h3>{paper.title}</h3>
-        <p>
+        <p className="paper-authors">
           {paper.authors.map((author, index) => (
             <span key={author}>
               {index > 0 && ', '}
@@ -17,19 +17,16 @@ export function PublicationCard({ paper }: { paper: Publication }) {
             </span>
           ))}
         </p>
-        <p>
-          {paper.links.map((link, index) => (
-            <span key={link.href}>
-              {index > 0 && ' | '}
-              <a href={link.href} aria-label={`${link.label} for ${paper.title}`}>{link.label}</a>
-            </span>
-          ))}
-        </p>
         <p className="paper-venue">
           {paper.venue} · {paper.year}
-          {paper.award && <> · <strong>{paper.award}</strong></>}
+          {paper.award && <> · <strong className="paper-award">{paper.award}</strong></>}
         </p>
         <p>{paper.summary}</p>
+        <p className="paper-links">
+          {paper.links.map(link => (
+            <a key={link.href} href={link.href} aria-label={`${link.label} for ${paper.title}`}>{link.label}</a>
+          ))}
+        </p>
       </div>
     </article>
   );
