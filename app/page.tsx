@@ -19,9 +19,9 @@ export default function Home() {
               className="profile-photo"
               src="/images/araj-shah.jpg"
               alt={profile.name}
-              width={175}
-              height={175}
-              sizes="(max-width: 924px) 75px, 175px"
+              width={144}
+              height={144}
+              sizes="(min-width: 925px) 144px, 75px"
               priority
             />
             <div>
