@@ -68,8 +68,7 @@ export default function Home() {
             </p>
             <p>
               My background spans computational modeling, neural systems, and applied
-              machine learning. I’ve also worked on neural network inference at <strong>Qualcomm</strong>
-              and held software engineering internships at <strong>Google</strong>.
+              machine learning. I’ve also worked on neural network inference at <strong>Qualcomm</strong>{' '}and held software engineering internships at <strong>Google</strong>.
             </p>
             <p>You can reach me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
           </section>
