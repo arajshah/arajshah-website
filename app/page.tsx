@@ -101,26 +101,22 @@ export default function Home() {
           <section id="education">
             <h2>Education</h2>
             <article className="academic-entry education-entry">
-              <div>
-                <div className="entry-heading">
-                  <h3>Brown University</h3>
-                  <span className="entry-period">Aug 2026 – May 2028 (Expected)</span>
-                </div>
+              <div className="entry-heading">
+                <h3>Brown University</h3>
                 <p className="entry-meta entry-subtitle">Sc.M. in Computer Science</p>
-                <p><a href={profile.links[3].href}>Brown CS profile</a></p>
+                <span className="entry-period">Aug 2026 – May 2028 (Expected)</span>
               </div>
               <OrganizationWordmark name="Brown University" decorative crestOnly />
+              <p className="entry-detail"><a href={profile.links[3].href}>Brown CS profile</a></p>
             </article>
             <article className="academic-entry education-entry">
-              <div>
-                <div className="entry-heading">
-                  <h3>Howard University</h3>
-                  <span className="entry-period">Aug 2022 – May 2026</span>
-                </div>
+              <div className="entry-heading">
+                <h3>Howard University</h3>
                 <p className="entry-meta entry-subtitle">B.Sc. in Computer Science</p>
-                <p>GPA 4.0 / 4.0</p>
+                <span className="entry-period">Aug 2022 – May 2026</span>
               </div>
               <OrganizationWordmark name="Howard University" decorative />
+              <p className="entry-detail">GPA 4.0 / 4.0</p>
             </article>
           </section>
 
@@ -128,15 +124,13 @@ export default function Home() {
             <h2>Internships</h2>
             {experience.map(entry => (
               <article className="academic-entry internship-entry" key={entry.role}>
-                <div>
-                  <div className="entry-heading">
-                    <h3>{entry.organization}</h3>
-                    <span className="entry-period">{entry.date}</span>
-                  </div>
+                <div className="entry-heading">
+                  <h3>{entry.organization}</h3>
                   <p className="entry-meta entry-subtitle">{entry.role}</p>
-                  <p>{entry.description}</p>
+                  <span className="entry-period">{entry.date}</span>
                 </div>
                 <OrganizationWordmark name={entry.organization} decorative />
+                <p className="entry-detail">{entry.description}</p>
               </article>
             ))}
           </section>

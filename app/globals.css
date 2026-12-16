@@ -200,14 +200,15 @@ a:hover { color: var(--text); }
 .organization-mark-small { width: 18px; height: 18px; }
 .entry-affiliation { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .entry-meta, .entry-affiliation { color: var(--muted); font-size: 0.88rem; }
-.entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; row-gap: 0.15rem; }
-.academic-content .entry-heading h3 { margin: 0; }
-.entry-period { margin-inline-start: auto; text-align: right; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.entry-subtitle { font-style: italic; }
+.entry-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-width: 0; }
+.academic-content .entry-heading h3 { margin: 0; font-size: 1.1rem; line-height: 1.35; }
+.entry-period { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.academic-entry .entry-subtitle { margin: 0; font-style: italic; }
+.academic-entry .entry-detail { grid-column: 1 / -1; margin: 0; }
 .meta-separator { padding-inline: 0.15rem; }
-.internship-entry, .education-entry { display: grid; grid-template-columns: minmax(0, 1fr) clamp(88px, 15vw, 132px); align-items: center; gap: 1.5rem; }
+.internship-entry, .education-entry { display: grid; grid-template-columns: minmax(0, 1fr) clamp(88px, 15vw, 132px); align-items: center; column-gap: 1.5rem; row-gap: 0.5rem; }
 .organization-wordmark { display: block; width: 100%; height: auto; object-fit: contain; }
-.internship-entry .organization-wordmark, .education-entry .organization-wordmark { max-height: 56px; justify-self: end; }
+.internship-entry .organization-wordmark, .education-entry .organization-wordmark { width: 85%; max-height: 56px; justify-self: end; }
 .education-entry { grid-template-columns: minmax(0, 1fr) 144px; }
 .education-entry .organization-wordmark { justify-self: center; max-height: 64px; }
 .education-entry .brown-crest-only { justify-content: center; max-height: none; }
@@ -221,7 +222,7 @@ a:hover { color: var(--text); }
 @media (max-width: 480px) {
   .academic-content .dated-list li { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0.65rem; }
   .dated-list .entry-date { letter-spacing: 0; font-size: 0.75rem; }
-  .internship-entry, .education-entry { gap: 0.75rem; }
+  .internship-entry, .education-entry { column-gap: 0.75rem; }
 }
 
 @media (min-width: 768px) {
