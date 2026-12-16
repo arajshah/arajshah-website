@@ -4,7 +4,7 @@ import { Header } from '@/components/Header';
 import { ContactIcon, OrganizationMark, OrganizationWordmark } from '@/components/IdentityMarks';
 import { PublicationCard } from '@/components/PublicationCard';
 import { profile, publications, projects, research, experience, honors } from '@/content/site';
-import { siteUrl } from '@/content/url';
+import { siteUrl, isPublicSite } from '@/content/url';
 
 export default function Home() {
   const schema={'@context':'https://schema.org','@graph':[{'@type':'Person','@id':`${siteUrl}/#araj`,name:profile.name,url:siteUrl,email:profile.email,description:profile.description,affiliation:{'@type':'CollegeOrUniversity',name:'Brown University',url:'https://www.brown.edu/'},alumniOf:{'@type':'CollegeOrUniversity',name:'Howard University'},sameAs:profile.links.map(l=>l.href),knowsAbout:profile.researchInterests},...publications.map(p=>({'@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(name=>({'@type':'Person',name})),url:p.links[0].href,...(p.venue!=='Manuscript / preprint'?{datePublished:p.year,isPartOf:{'@type':'PublicationVolume',name:p.venue}}:{creativeWorkStatus:'Preprint'})}))]};
@@ -161,6 +161,22 @@ export default function Home() {
               </article>
             ))}
           </section>
+          <footer className="site-footer" aria-label="Site visits">
+            <span className="footer-note">Thank you for visiting.</span>
+            {isPublicSite && (
+              <a className="visit-counter" href="https://hits.sh/arajshah.github.io/" aria-label="View site visit statistics">
+                <Image
+                  src="https://hits.sh/arajshah.github.io.svg?view=total&style=flat-square&label=Page%20views&labelColor=625e65&color=34465c"
+                  alt="Total page views"
+                  width={112}
+                  height={20}
+                  unoptimized
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                />
+              </a>
+            )}
+          </footer>
         </main>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
