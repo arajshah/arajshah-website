@@ -1,3 +1,4 @@
+// Homepage layout and structured academic profile metadata.
 import Image from 'next/image';
 import { Header } from '@/components/Header';
 import { PublicationCard } from '@/components/PublicationCard';
