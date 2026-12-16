@@ -1,9 +1,9 @@
 // Homepage layout and structured academic profile metadata.
 import Image from 'next/image';
 import { Header } from '@/components/Header';
-import { ContactIcon, OrganizationMark, OrganizationWordmark } from '@/components/IdentityMarks';
+import { ContactIcon, OrganizationWordmark } from '@/components/IdentityMarks';
 import { PublicationCard } from '@/components/PublicationCard';
-import { profile, publications, projects, research, experience, honors } from '@/content/site';
+import { profile, publications, experience, honors } from '@/content/site';
 import { siteUrl, isPublicSite } from '@/content/url';
 
 export default function Home() {
@@ -133,34 +133,6 @@ export default function Home() {
             ))}
           </section>
 
-          <section id="research">
-            <h2>Research Experience</h2>
-            {research.map(entry => (
-              <article className="academic-entry" key={entry.title}>
-                <h3>{entry.title}</h3>
-                <p className="entry-affiliation">
-                  {entry.detail.startsWith('Howard University') && <OrganizationMark name="Howard University" small />}
-                  {entry.detail} · {entry.date}
-                </p>
-                <p>{entry.description}</p>
-              </article>
-            ))}
-          </section>
-
-          <section id="projects">
-            <h2>Selected Projects</h2>
-            {projects.map(project => (
-              <article className="academic-entry" key={project.title}>
-                <h3>{project.title}</h3>
-                <p className="entry-affiliation">
-                  {project.meta.startsWith('Howard University') && <OrganizationMark name="Howard University" small />}
-                  {project.category} · {project.meta}
-                </p>
-                <p>{project.description}</p>
-                {project.href && <p><a href={project.href} aria-label={`Code for ${project.title}`}>Code</a></p>}
-              </article>
-            ))}
-          </section>
           <footer className="site-footer" aria-label="Site visits">
             <span className="footer-note">Thank you for visiting.</span>
             {isPublicSite && (

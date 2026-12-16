@@ -9,8 +9,6 @@ const links = [
   ['Honors', '#honors'],
   ['Education', '#education'],
   ['Internships', '#experience'],
-  ['Research', '#research'],
-  ['Projects', '#projects'],
   ['CV', '/Araj_Shah_CV.pdf'],
 ];
 
