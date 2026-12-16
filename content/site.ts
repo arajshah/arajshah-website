@@ -30,7 +30,10 @@ export const publications: Publication[] = [
     summary: 'Measures how well latent world models decode physical position and forecast motion, and tests ways to improve multi-step predictions.',
     image: '/papers/decodability-predictability-gap.webp',
     imageAlt: 'Observed-position and forecast-displacement errors for latent world models in U-Maze and Two-Rooms.',
-    links: [{ label: 'PDF', href: '/papers/decodability-predictability-gap.pdf' }],
+    links: [
+      { label: 'PDF', href: '/papers/decodability-predictability-gap.pdf' },
+      { label: 'Code', href: 'https://github.com/Alp-Guneri/stable-challenge-world-models' },
+    ],
   },
   {
     id: 'control-relevant-physical-representations',
@@ -42,7 +45,10 @@ export const publications: Publication[] = [
     summary: 'Studies when simulated interventions reveal physical properties, how trajectory supervision affects representations, and how world-model errors affect action selection.',
     image: '/papers/control-relevant-physical-representations.webp',
     imageAlt: 'Mass and friction prediction errors versus the number of observed interventions.',
-    links: [{ label: 'PDF', href: '/papers/control-relevant-physical-representations.pdf' }],
+    links: [
+      { label: 'PDF', href: '/papers/control-relevant-physical-representations.pdf' },
+      { label: 'Code', href: 'https://github.com/arajshah/physics-aware-wm' },
+    ],
   },
   {
     id:'emotion',
