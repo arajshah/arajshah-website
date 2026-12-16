@@ -21,6 +21,14 @@ export type Publication = {
 };
 export const publications: Publication[] = [
   {
+    id:'emotion',
+    title:'AI4PC-Howard University and BisonAI4PC at SemEval-2026 Task 2: Fine-Tuning DistilBERT, DeBERTa and ModernBERT for Valence–Arousal Prediction and Change Estimation',
+    authors:['Araj Shah','Utsav Shah','Saurav K. Aryal'],venue:'SemEval · ACL',year:'2026',
+    summary:'Lightweight language models for estimating emotional state and predicting change across longitudinal text.',
+    image:'/papers/emotion.webp',imageAlt:'Title and abstract excerpt from the official SemEval paper on longitudinal valence–arousal prediction.',
+    links:[{label:'Paper',href:'https://aclanthology.org/2026.semeval-1.89/'},{label:'PDF',href:'https://aclanthology.org/2026.semeval-1.89.pdf'},{label:'Code',href:'https://github.com/arajshah/semeval-2-emotion-dynamics'},{label:'BibTeX',href:'https://aclanthology.org/2026.semeval-1.89.bib'}],
+  },
+  {
     id: 'mammography',
     title: 'An Open and Verifiable ConvNeXt-Based Pipeline for Breast Cancer Detection in Mammography Using CBIS-DDSM',
     authors: ['Araj Shah', 'Saujanya Thapaliya', 'Vijay Chaudhary', 'Fadel Lashhab', 'Kholood Ahmad'],
@@ -31,14 +39,6 @@ export const publications: Publication[] = [
       {label:'Paper',href:'https://www.researchgate.net/publication/403742959_An_Open_and_Verifiable_ConvNeXt-Based_Pipeline_for_Breast_Cancer_Detection_in_Mammography_Using_CBIS-DDSM'},
       {label:'Code',href:'https://github.com/arajshah/breastcancer-rep'},
     ],
-  },
-  {
-    id:'emotion',
-    title:'AI4PC-Howard University and BisonAI4PC at SemEval-2026 Task 2: Fine-Tuning DistilBERT, DeBERTa and ModernBERT for Valence–Arousal Prediction and Change Estimation',
-    authors:['Araj Shah','Utsav Shah','Saurav K. Aryal'],venue:'SemEval · ACL',year:'2026',
-    summary:'Lightweight language models for estimating emotional state and predicting change across longitudinal text.',
-    image:'/papers/emotion.webp',imageAlt:'Title and abstract excerpt from the official SemEval paper on longitudinal valence–arousal prediction.',
-    links:[{label:'Paper',href:'https://aclanthology.org/2026.semeval-1.89/'},{label:'PDF',href:'https://aclanthology.org/2026.semeval-1.89.pdf'},{label:'Code',href:'https://github.com/arajshah/semeval-2-emotion-dynamics'},{label:'BibTeX',href:'https://aclanthology.org/2026.semeval-1.89.bib'}],
   },
   {
     id:'speaker',title:'Calibrated Fusion and Language-Adversarial Fine-Tuning for Cross-Lingual Speaker Verification',
