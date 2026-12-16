@@ -27,10 +27,10 @@ export default function Home() {
             />
             <div>
               <h1>{profile.name}</h1>
+              <p>Sc.M. in Computer Science</p>
               <a className="profile-university" href="https://www.brown.edu/" aria-label="Brown University">
                 <OrganizationWordmark name="Brown University" />
               </a>
-              <p>Sc.M. in Computer Science</p>
             </div>
           </div>
           <p className="profile-location"><ContactIcon name="Location" /> Providence, RI, USA</p>
@@ -54,12 +54,12 @@ export default function Home() {
             <p>
               Hi, I’m {profile.name}, a Computer Science Sc.M. student at{' '}
               <a href="https://www.brown.edu/">Brown University</a>. Before Brown, I earned
-              a B.Sc. in Computer Science and a B.A. in Mathematics at Howard University.
+              a B.Sc. in Computer Science at Howard University.
             </p>
             <p>
               My research lies at the intersection of <strong>reinforcement learning</strong>,{' '}
               <strong>representation learning</strong>, and <strong>planning under uncertainty</strong>,
-              with applications to robot learning. I’m interested in how intelligent agents represent
+              with applications to <strong>robot learning</strong>. I’m interested in how intelligent agents represent
               knowledge, adapt learned capabilities, and compose skills to solve unfamiliar problems.
             </p>
             <p>
@@ -112,7 +112,7 @@ export default function Home() {
             <article className="academic-entry education-entry">
               <div>
                 <h3>Howard University</h3>
-                <p className="entry-meta">B.Sc. in Computer Science and B.A. in Mathematics · Aug 2022–May 2026</p>
+                <p className="entry-meta">B.Sc. in Computer Science · Aug 2022–May 2026</p>
                 <p>GPA 4.0 / 4.0</p>
               </div>
               <OrganizationWordmark name="Howard University" decorative />

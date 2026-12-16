@@ -65,5 +65,5 @@ export const experience = [
  {organization:'Google',role:'Software Engineering Intern · Google Chat',date:'May–Aug 2023',description:'Android file-sharing features, from architecture and implementation through testing and launch.'},
 ];
 export const honors = [
- ['2026','Tau Beta Pi Fellowship'],['2025','Bison Bytes · Machine Learning Track Winner'],['2024','Generation Google Scholarship'],['2024','Dow Scholars Undergraduate Research Fellow'],['2023, 2024','NBCUniversal Academy Scholarship'],
+ ['2026','Tau Beta Pi Fellowship'],['2025','Bison Bytes · Machine Learning Track Winner'],['2024','Generation Google Scholarship'],['2023, 2024','NBCUniversal Academy Scholarship'],
 ];
