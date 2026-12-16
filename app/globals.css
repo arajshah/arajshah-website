@@ -266,9 +266,9 @@ a:hover { color: var(--text); }
 .site-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-top: 3rem;
   padding-block: 1.35rem 0.5rem;
   border-top: 1px solid var(--border);
@@ -279,19 +279,16 @@ a:hover { color: var(--text); }
   font-size: 0.9rem;
   letter-spacing: 0.01em;
 }
-.site-footer .visit-counter {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
+.site-footer .visitor-map {
+  width: min(100%, 320px);
+  min-width: 0;
+  text-align: center;
 }
-.visit-counter img {
-  display: block;
-  width: auto;
-  height: 20px;
+.visitor-map img, .visitor-map iframe, .visitor-map canvas {
   max-width: 100%;
 }
 @media (max-width: 480px) {
   .site-footer { margin-top: 2rem; }
 }
 
-.site-footer .asset-credit { flex-basis: 100%; font-size: 0.65rem; color: var(--muted); }
+.site-footer .asset-credit { font-size: 0.65rem; color: var(--muted); text-align: center; }

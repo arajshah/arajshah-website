@@ -136,17 +136,14 @@ export default function Home() {
           <footer className="site-footer" aria-label="Site visits">
             <span className="footer-note">Thank you for visiting.</span>
             {isPublicSite && (
-              <a className="visit-counter" href="https://hits.sh/arajshah.github.io/" aria-label="View site visit statistics">
-                <Image
-                  src="https://hits.sh/arajshah.github.io.svg?view=total&style=flat-square&label=Page%20views&labelColor=625e65&color=34465c"
-                  alt="Total page views"
-                  width={112}
-                  height={20}
-                  unoptimized
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                />
-              </a>
+              <div
+                className="visitor-map"
+                aria-label="Visitor map"
+                suppressHydrationWarning
+                dangerouslySetInnerHTML={{
+                  __html: '<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=hpFdwTuMrOrhAGPnyB_586yzoZ0d4AVpp8aGWtRGd_s&cl=ffffff&w=a"></script>',
+                }}
+              />
             )}
             <small className="asset-credit">Brown coat of arms: <a href="https://en.wikipedia.org/wiki/Brown_University">Wikipedia</a>.</small>
           </footer>
