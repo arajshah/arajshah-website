@@ -107,7 +107,7 @@ export default function Home() {
                 <p className="entry-meta">Sc.M. in Computer Science · Aug 2026–May 2028 (expected)</p>
                 <p><a href={profile.links[3].href}>Brown CS profile</a></p>
               </div>
-              <OrganizationWordmark name="Brown University" decorative />
+              <OrganizationWordmark name="Brown University" decorative wordmarkOnly />
             </article>
             <article className="academic-entry education-entry">
               <div>

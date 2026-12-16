@@ -27,6 +27,10 @@ export function OrganizationMark({ name, small = false }: { name: string; small?
 // Full, unmodified wordmarks from the organizations' published artwork.
 // The Google 2015 mark matches the 2023–2025 internship dates.
 const wordmarks: Record<string, { src: string; width: number; height: number }> = {
+  'Brown University': {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Brown_University_logo.svg',
+    width: 205, height: 37,
+  },
   'Howard University': {
     src: 'https://ouc.howard.edu/sites/ouc.howard.edu/files/styles/large/public/2024-06/HOWARD_CLOCKTOWER_LOGO_HORIZONTAL.png?itok=6yCL43vC',
     width: 480, height: 201,
@@ -41,10 +45,10 @@ const wordmarks: Record<string, { src: string; width: number; height: number }> 
   },
 };
 
-export function OrganizationWordmark({ name, decorative = false }: { name: string; decorative?: boolean }) {
+export function OrganizationWordmark({ name, decorative = false, wordmarkOnly = false }: { name: string; decorative?: boolean; wordmarkOnly?: boolean }) {
   // Full-color vector coat of arms, by Hstoops (CC BY-SA 4.0).
   // https://commons.wikimedia.org/wiki/File:Brown_Coat_of_Arms.svg
-  if (name === 'Brown University') {
+  if (name === 'Brown University' && !wordmarkOnly) {
     return (
       <span className="organization-wordmark brown-signature" aria-hidden={decorative || undefined}>
         <Image
