@@ -76,11 +76,11 @@ export default function Home() {
           <section id="news">
             <h2>News</h2>
             <ul className="dated-list">
-              <li><time dateTime="2026">2026</time><span>Started the Computer Science Sc.M. program at Brown University.</span></li>
-              <li><time dateTime="2026">2026</time><span>Received a Tau Beta Pi Fellowship.</span></li>
-              <li><time dateTime="2026">2026</time><span>Our mammography paper received the Reviewers’ Choice Best Paper award at IEMTRONICS.</span></li>
-              <li><time dateTime="2026">2026</time><span>Published work on longitudinal valence–arousal prediction at SemEval.</span></li>
-              <li><time dateTime="2025">2025</time><span>Won the Machine Learning track at Bison Bytes.</span></li>
+              <li><time dateTime="2026-09">Sep 2026</time><span>Started the Computer Science Sc.M. program at Brown University.</span></li>
+              <li><time dateTime="2026-05">May 2026</time><span>Received a Tau Beta Pi Fellowship.</span></li>
+              <li><time dateTime="2026-05">May 2026</time><span>Our mammography paper received the Reviewers’ Choice Best Paper award at IEMTRONICS.</span></li>
+              <li><time dateTime="2026-02">Feb 2026</time><span>Published work on longitudinal valence–arousal prediction at SemEval.</span></li>
+              <li><time dateTime="2025-03">Mar 2025</time><span>Won the Machine Learning track at Bison Bytes.</span></li>
             </ul>
           </section>
 
@@ -92,8 +92,8 @@ export default function Home() {
           <section id="honors">
             <h2>Honors and Awards</h2>
             <ul className="dated-list">
-              {honors.map(([year, title]) => (
-                <li key={title}><span className="entry-date">{year}</span><span>{title}</span></li>
+              {honors.map(([date, title]) => (
+                <li key={title}><span className="entry-date">{date}</span><span>{title}</span></li>
               ))}
             </ul>
           </section>
