@@ -2,6 +2,7 @@
 // research, experience, and honors rendered by the homepage.
 // Keep copy in one place: every section of the homepage reads from here.
 // Edit copy here and the homepage updates everywhere at once.
+// Profile details at the top feed the page metadata and hero section.
 export const profile = {
   name: 'Araj Shah',
   email: 'araj_shah@brown.edu',
