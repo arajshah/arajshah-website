@@ -1,3 +1,4 @@
+// Maps institution and company names to their domains for identity marks.
 import Image from 'next/image';
 
 const domains: Record<string, string> = {
