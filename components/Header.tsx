@@ -1,4 +1,5 @@
 'use client';
+// Site header with links to the main sections of the homepage.
 
 import { useEffect, useState } from 'react';
 
