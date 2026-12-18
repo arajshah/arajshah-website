@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
 // Keep exactly the first five news rows visible, even when text wraps.
+// Extra rows stay clipped so the section height does not shift.
 export function NewsList({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLUListElement>(null);
 
